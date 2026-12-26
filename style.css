@@ -1,0 +1,295 @@
+@font-face {
+  font-family: Space;
+  src: url(type.woff2);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #162546;
+  background: radial-gradient(
+    ellipse at 48% 40%,
+    #fafcff 0%,
+    #eef4ff 55%,
+    #dce7ff
+  );
+  font:
+    16px Space,
+    "Hiragino Sans",
+    "Yu Gothic",
+    sans-serif;
+  user-select: none;
+  height: 100dvh;
+  overflow: hidden;
+  --blue: #245aff;
+  --pad: clamp(18px, 3.6vw, 60px);
+}
+canvas {
+  position: absolute;
+  touch-action: none;
+  background: radial-gradient(circle, #819ddd30 0.8px, transparent 1px)
+    center/28px 28px;
+}
+header,
+footer {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+header {
+  top: 4.6vh;
+}
+strong,
+nav,
+#turn,
+#dots,
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+strong {
+  letter-spacing: 0.17em;
+  font-size: 26px;
+  gap: 13px;
+}
+.logo {
+  width: 33px;
+}
+nav {
+  gap: 12px;
+}
+button,
+#turn,
+dialog {
+  pointer-events: auto;
+  background: #ffffffd9;
+  border: 1px solid #fff;
+  box-shadow:
+    0 4px 14px #34589910,
+    0 1px 3px #34589912;
+  border-radius: 50px;
+  color: inherit;
+}
+button {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  cursor: pointer;
+  transition: 0.18s;
+  font: inherit;
+}
+button:hover {
+  color: var(--blue);
+  background: white;
+  transform: translateY(-2px);
+}
+button:active {
+  transform: scale(0.94);
+}
+button:disabled {
+  opacity: 0.44;
+  cursor: default;
+}
+section,
+#tip {
+  position: absolute;
+  text-align: center;
+  width: 100%;
+  pointer-events: none;
+}
+section {
+  top: 6.5vh;
+}
+#stage,
+#stats {
+  font-size: 13px;
+  letter-spacing: 0.19em;
+  color: var(--blue);
+}
+#stage span {
+  color: #8695b3;
+  letter-spacing: 0.09em;
+}
+h1 {
+  margin: 7px 0;
+  font-size: clamp(22px, 3.5vh, 33px);
+  letter-spacing: 0.14em;
+}
+#keys {
+  color: #da8b08;
+}
+footer {
+  bottom: 10vh;
+  height: 62px;
+}
+#turn {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 11px;
+  gap: 14px;
+}
+#turn button {
+  background: none;
+  box-shadow: none;
+  border: none;
+  width: 55px;
+  height: 49px;
+}
+#turn svg {
+  width: 29px;
+  height: 29px;
+}
+#dots {
+  gap: 10px;
+}
+i {
+  border-radius: 50%;
+  background: #cfd9ed;
+  width: 8px;
+  height: 8px;
+}
+.on {
+  background: var(--blue);
+  transform: scale(1.25);
+}
+#stats {
+  color: #697a9c;
+  font-size: 11px;
+}
+b {
+  display: block;
+  color: #15264c;
+  font-size: 29px;
+  letter-spacing: 0.04em;
+}
+#tip {
+  bottom: 5vh;
+  color: #526785;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+dialog {
+  background: #f9fbff;
+  border-radius: 28px;
+  padding: 36px;
+  text-align: center;
+  width: min(92vw, 420px);
+}
+dialog::backdrop {
+  background: #16295444;
+  backdrop-filter: blur(8px);
+}
+#close {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: 35px;
+  height: 35px;
+}
+p {
+  text-align: left;
+  line-height: 1.85;
+  font-size: 15px;
+}
+article > button {
+  width: 100%;
+  background: var(--blue);
+  color: white;
+  margin-top: 14px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.grid button {
+  border-radius: 14px;
+  width: auto;
+}
+.current {
+  background: var(--blue);
+  color: white;
+}
+.done {
+  border: 2px solid #71aeff;
+}
+@media (max-width: 680px) {
+  strong {
+    font-size: 19px;
+    gap: 8px;
+  }
+  .logo {
+    width: 25px;
+  }
+  nav {
+    gap: 7px;
+  }
+  button {
+    width: 38px;
+    height: 38px;
+  }
+  section {
+    top: 13vh;
+  }
+  header {
+    top: 3vh;
+  }
+  #stage {
+    font-size: 11px;
+  }
+  #turn {
+    gap: 4px;
+    padding: 2px;
+  }
+  #turn button {
+    width: 43px;
+  }
+  #dots {
+    gap: 6px;
+  }
+  i {
+    width: 6px;
+    height: 6px;
+  }
+  footer {
+    bottom: 10vh;
+  }
+  #tip {
+    font-size: 12px;
+  }
+  #stats {
+    font-size: 9px;
+  }
+  b {
+    font-size: 24px;
+  }
+}
+@media (max-height: 560px) {
+  section {
+    top: 3vh;
+  }
+  footer {
+    bottom: 3vh;
+  }
+  #tip {
+    display: none;
+  }
+  h1 {
+    font-size: 17px;
+    margin: 1px;
+  }
+  #turn {
+    padding: 0;
+  }
+  header {
+    top: 3vh;
+  }
+}
