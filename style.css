@@ -293,3 +293,14 @@ article > button {
     top: 3vh;
   }
 }
+.shadow {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 8;
+  background: radial-gradient(ellipse, #5578cb40, transparent 70%);
+  pointer-events: none;
+}
+canvas {
+  cursor: grab;
+}
